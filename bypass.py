@@ -19,18 +19,27 @@ if re.match(link_format, url):
 
     bypass_url = f"https://www.scribd.com/embeds/{document_id}/content?start_page=1&view_mode=scroll"
     
-    pyperclip.copy(bypass_url)
-    pyperclip.paste()
-
-    print(f"Link copied to clipboard, {bypass_url}")
+    # Try to copy to clipboard, but continue if it fails (e.g., in Docker)
+    try:
+        pyperclip.copy(bypass_url)
+        pyperclip.paste()
+        print(f"Link copied to clipboard: {bypass_url}")
+    except (pyperclip.PyperclipException, OSError):
+        print(f"Bypass URL: {bypass_url}")
+        print("(Clipboard functionality not available)")
 
     open_consent = str(input("Do you want to open the link in your browser? (Y/N): ")).capitalize()
 
     if open_consent == "Y":
 
         print("Opening link in your default browser...")
-        webbrowser.open(bypass_url)
-        sys.exit("Link opened in your default browser.")
+        try:
+            webbrowser.open(bypass_url)
+            sys.exit("Link opened in your default browser.")
+        except (webbrowser.Error, OSError):
+            print("Browser functionality not available in this environment.")
+            print(f"Please manually open: {bypass_url}")
+            sys.exit()
 
     else:
         sys.exit("Thank you for trying Scribd-Bypass!")

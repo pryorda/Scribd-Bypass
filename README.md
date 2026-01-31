@@ -51,6 +51,27 @@ https://www.scribd.com/document/{document_id}/{document_title}
 
 # How to use:
 
+## Option 1: Using Docker (Recommended)
+
+1. Pull the Docker image from GitHub Container Registry:
+
+   ```
+   docker pull ghcr.io/pryorda/scribd-bypass:latest
+   ```
+
+2. Run the Docker container interactively:
+
+   ```
+   docker run -it ghcr.io/pryorda/scribd-bypass:latest
+   ```
+
+3. Enter the Scribd document link when prompted.
+
+   - The program will extract the document ID from the provided link and build a unique URL to access the document.
+   - Note: The clipboard functionality may be limited in Docker. The bypass URL will be displayed for you to copy manually.
+
+## Option 2: Using Python Directly
+
 1. Download the project onto your computer.
 
    - You can download the project by using the [git](https://git-scm.com/downloads) command:
